@@ -867,8 +867,11 @@ def runner(screen, config):
             if caseid is not None:
                 uiShowLog(screen, caseid, config)
 
-        elif x == 12:
-            # CTRL + L
+        elif x == ord("\f"):  # Ctrl-L
+            # A message written directly to the terminal (e.g. by wall) is
+            # invisible to curses. Force a full refresh even for unchanged rows.
+            screen.clearok(True)
+            screen.refresh()
             needs_repaint = True
 
         if cases_selected:
